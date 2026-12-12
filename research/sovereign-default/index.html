@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sovereign risk premium — Jessica A. Wachter</title>
+  <meta name="description" content="Annual sovereign risk premium estimates for 1984–2026, accompanying Sovereign default and the decline in interest rates by Miller, Paron, and Wachter.">
+  <link rel="stylesheet" href="../../style.css">
+  <style>
+    .bio { margin-bottom: 1.25rem; }
+    h1 { line-height: 1.2; }
+    section { margin-top: 1.75rem; }
+    figure { margin: 0 0 1.3rem; }
+    .chart { margin: 0.3rem 0 1.1rem; font-variant-numeric: tabular-nums; }
+    .row { display: grid; grid-template-columns: 5.7rem 1fr 3.8rem; align-items: center; gap: 0.75rem; }
+    .row strong { text-align: right; }
+    .plot {
+      position: relative;
+      height: 2.65rem;
+      background: linear-gradient(to right, var(--rule) 1px, transparent 1px) 0 0 / 25% 100%;
+      box-shadow: 1px 0 var(--rule);
+    }
+    .plot::before { content: ""; position: absolute; left: 25%; height: 100%; border-left: 1px solid var(--muted); }
+    /* Scale runs from −1% to 3%. Each percentage point occupies 25% of the plot. */
+    .bar { position: absolute; top: 25%; height: 50%; left: 25%; width: calc(var(--value) * 25%); background: var(--link); }
+    .negative { left: auto; right: 75%; background: #9b502a; }
+    .ticks { position: relative; grid-column: 2; height: 1.5rem; margin-top: 0.25rem; color: var(--muted); font-size: 0.82rem; }
+    .ticks span { position: absolute; transform: translateX(-50%); }
+    figcaption, details { font-size: 0.94rem; }
+    figcaption { color: var(--muted); }
+    details { padding: 0.7rem 0; border-top: 1px solid var(--rule); }
+    details:last-child { border-bottom: 1px solid var(--rule); }
+    details p:last-child { margin-bottom: 0.3rem; }
+    summary { color: var(--link); cursor: pointer; font-weight: 600; }
+    summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+    th, td { text-align: right; padding: 0.4rem 0.2rem; border-bottom: 1px solid var(--rule); }
+    th:first-child { text-align: left; }
+    tbody th { white-space: nowrap; font-weight: 400; }
+    @media (max-width: 32rem) {
+      .row { grid-template-columns: 5.1rem 1fr 3.4rem; gap: 0.45rem; font-size: 0.91rem; }
+      .ticks { font-size: 0.74rem; }
+      table { font-size: 0.88rem; }
+    }
+    @media (max-width: 21rem) {
+      .row { grid-template-columns: 1fr auto; }
+      .plot, .ticks { grid-column: 1 / -1; margin: 0 1rem; }
+      .plot { grid-row: 2; height: 1.8rem; }
+    }
+    @media print { .plot { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+</head>
+<body>
+<main>
+  <p class="back"><a href="../../#publications">&larr; Publications</a> &middot; <a href="../../">Jessica A. Wachter</a></p>
+
+  <header class="bio">
+    <h1>Sovereign risk premium</h1>
+    <p class="title">Max Miller, James D. Paron, and Jessica A. Wachter</p>
+    <p class="links"><a href="#sources">Data</a> &middot; <a href="#paper">Paper and code</a> &middot; <a href="#baseline">September 2026 update</a></p>
+  </header>
+  <p>How much extra return do investors expect for bearing the risk that government bonds lose value in a disaster? We estimate this premium from Treasury yields and equity valuations.</p>
+
+  <section aria-labelledby="baseline">
+    <h2 id="baseline">Estimated annual premium · September 2026</h2>
+    <figure>
+      <div class="chart" role="list" aria-label="Baseline sovereign risk premium by period">
+        <div class="row" role="listitem">
+          <span>1984–2000</span>
+          <span class="plot" aria-hidden="true"><span class="bar" style="--value: 1.76"></span></span>
+          <strong>1.76%</strong>
+        </div>
+        <div class="row" role="listitem">
+          <span>2001–2021</span>
+          <span class="plot" aria-hidden="true"><span class="bar negative" style="--value: 0.48"></span></span>
+          <strong>−0.48%</strong>
+        </div>
+        <div class="row" role="listitem">
+          <span>2022–2026</span>
+          <span class="plot" aria-hidden="true"><span class="bar" style="--value: 2.59"></span></span>
+          <strong>2.59%</strong>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="ticks">
+            <span style="left: 0">−1%</span><span style="left: 25%">0</span><span style="left: 50%">1%</span><span style="left: 75%">2%</span><span style="left: 100%">3%</span>
+          </div>
+        </div>
+      </div>
+      <figcaption>The baseline uses average growth in real consumption per person. For 2026, we annualize growth over the first two quarters.</figcaption>
+    </figure>
+  </section>
+  <section id="sources" aria-labelledby="source-heading">
+    <h2 id="source-heading">Data and assumptions</h2>
+    <p>We combine <a href="https://fred.stlouisfed.org/series/A794RX0Q048SBEA">real consumption per person</a>, the <a href="https://fred.stlouisfed.org/series/DGS1">one-year Treasury yield</a>, <a href="https://www.philadelphiafed.org/-/media/frbp/assets/surveys-and-data/survey-of-professional-forecasters/data-files/files/median_pgdp_level.xlsx">GDP price forecasts (Excel)</a> and <a href="https://www.shillerdata.com/">Robert Shiller’s stock prices and dividends</a>. The chart uses data available in September 2026.</p>
+    <div id="growth">
+      <details>
+        <summary>How we estimate the premium</summary>
+        <p>For each period we use the average annual log growth of <a href="https://fred.stlouisfed.org/series/A794RX0Q048SBEA">real consumption per person</a>. For 2026 we double the log change from the fourth quarter of 2025 to the second quarter of 2026.</p>
+        <p>We fit the paper’s simplified model to the price-dividend ratio and the one-year Treasury yield adjusted for expected inflation. We use Robert Shiller’s S&amp;P 500 data throughout so that the periods are comparable. The paper uses CRSP data.</p>
+        <p>To a first approximation, the annual premium is <i>pλη</i> [(1 − <i>η</i>)<sup>−γ</sup> − 1]. The probability of a disaster is <i>p</i>, the fraction of consumption lost is <i>η</i>, the fraction of bond value lost is <i>λη</i>, and <i>γ</i> measures risk aversion.</p>
+      </details>
+      <details>
+        <summary>Alternative growth assumption</summary>
+        <p>One alternative is to use expected growth in aggregate real GDP in place of realized consumption growth per person. The <a href="https://www.philadelphiafed.org/surveys-and-data/rgdp10">Philadelphia Fed’s Survey of Professional Forecasters</a> asks about average annual growth over the survey year and the following nine years.</p>
+        <p>These are <strong>growth forecasts</strong>. For each period we average the available first-quarter surveys, starting in 1992. The monitor records the median across forecasters in each survey for reference. The survey means are shown for comparison.</p>
+        <table aria-label="Average annual real GDP growth forecasts by survey year">
+          <thead><tr><th scope="col">Survey years</th><th scope="col">Average of medians</th><th scope="col">Average of means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">1992–2000</th><td>2.600%</td><td>2.672%</td></tr>
+            <tr><th scope="row">2001–2021</th><td>2.695%</td><td>2.702%</td></tr>
+            <tr><th scope="row">2022–2026</th><td>2.095%</td><td>2.079%</td></tr>
+          </tbody>
+        </table>
+        <p>The <a href="https://www.philadelphiafed.org/-/media/FRBP/Assets/Surveys-And-Data/survey-of-professional-forecasters/2026/spfQ126.pdf#page=19">2026 Q1 survey</a> covers 2026–2035. Its mean and median both round to 2.10% per year. The baseline chart above uses consumption growth throughout.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="paper" aria-labelledby="paper-heading">
+    <h2 id="paper-heading">Paper and replication code</h2>
+    <span class="paper-title">Sovereign default and the decline in interest rates</span>
+    <span class="meta"><em>Review of Financial Studies</em>, published online July 22, 2026</span>
+    <span class="links">
+      <a href="https://doi.org/10.1093/rfs/hhag025">Published paper</a> &middot;
+      <a href="https://www.max-miller.finance/files/mpw_2026_sovereign_default_and_decline_in_interest_rates.pdf">Paper (PDF)</a> &middot;
+      <a href="../../papers/MPWInternetAppendix.pdf">Internet appendix</a> &middot;
+      <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3641568">SSRN</a>
+    </span>
+    <p>The <a href="https://www.max-miller.finance/replication/mpw_replication.zip">replication package (ZIP, 6.7 MB)</a> covers the original paper. Its README explains how to obtain licensed data from WRDS and Global Financial Data. The September estimates above are a separate update.</p>
+  </section>
+</main>
+</body>
+</html>
